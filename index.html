@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smile For Me Drone Booth</title>
+<meta name="description" content="Smile For Me: a 360 drone photo booth we bring to your indoor event. Serving Long Beach, Los Angeles and Orange County.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a fun, premium event brand — black-and-gold night-out energy, warm and inviting.
+   IDEA: an event marquee at night: the drone circles a guest under a spotlight.
+   PICTURE: real 360 drone footage of a bride and groom, framed in gold.
+   COLOUR and TYPE: brand black and gold, with warm white. Big Shoulders Display + Outfit.
+   LAYOUT: sticky nav, hero (text plus stage), about, packages, how it works, FAQs, booking, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f1,#0b0a08);--ink:light-dark(#16130d,#f4efe4);--mut:light-dark(#5e5545,#b9ae98);
+--band:#0b0a08;--bandink:#f4efe4;--gold:#d4a640;--gold2:#f0cf7a;--goldink:light-dark(#8a6514,#e7c062);
+--card:light-dark(#ffffff,#16140f);--line:light-dark(#e6dcc6,#2c271d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,50px)}h3{font-size:26px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.dark{background:var(--band);color:var(--bandink)}
+.dark .mut{color:#b9ae98}
+.mut{color:var(--mut)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:#0b0a08;color:#f4efe4;border-bottom:1px solid #2c271d}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:26px;text-decoration:none;letter-spacing:.5px;margin-right:auto}
+.logo b{color:var(--gold)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{background:#1f1b13;outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#16130d;font-weight:600;text-decoration:none;border:0;font:600 16px Outfit,sans-serif;cursor:pointer}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--gold)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(54px,8.5vw,108px);color:#f4efe4}
+.hero h1 span{color:var(--gold)}
+.hero p.lead{font-size:19px;max-width:30em;color:#d8cfbd}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px;padding:0;list-style:none}
+.pills li{border:1px solid #3a3326;border-radius:999px;padding:6px 14px;font-size:14px;color:#e7dcc4}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;aspect-ratio:16/9;width:100%;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--gold),0 30px 60px -20px rgba(212,166,64,.35)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(11,10,8,.75);color:#f4efe4;font:600 14px Outfit,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px var(--gold)}
+.snd:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about p{font-size:17px;max-width:62ch}
+.team{display:grid;gap:12px}
+.person{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.av{flex:none;width:52px;height:52px;border-radius:50%;background:#0b0a08;color:var(--gold);display:grid;place-items:center;font:800 22px "Big Shoulders Display",sans-serif}
+.person b{display:block;font-size:17px}.person span{color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.p{border-radius:20px;padding:26px 24px;background:#16140f;border:1px solid #2c271d;display:flex;flex-direction:column}
+.p.feat{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tier{font:800 30px "Big Shoulders Display",sans-serif}
+.tier.bronze{color:#d08a52}.tier.silver{color:#cfd3d8}.tier.gold{color:var(--gold)}
+.price{font:800 clamp(44px,6vw,60px)/1 "Big Shoulders Display",sans-serif;margin:10px 0 4px;white-space:nowrap;color:#f4efe4}
+.hrs{color:#b9ae98;margin-bottom:18px}
+.p ul{padding-left:20px;margin:0 0 22px;color:#e7dcc4}.p ul li{margin:4px 0}
+.p .btn{margin-top:auto}
+.note{margin-top:22px;font-size:15px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:12px;margin-top:24px}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#000}
+.gal figure.w{grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:14px;color:#f4efe4;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+/* props */
+.props{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.prop{background:#16140f;border:1px solid #2c271d;border-radius:20px;overflow:hidden}
+.prop img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.prop div{padding:16px 20px}.prop b{font-size:18px}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}}
+/* shop */
+.p.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.p .btn.on{background:var(--gold);color:#16130d}
+.prop .add{margin:0 20px 18px;min-height:44px}
+.prop.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.sum{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:#16140f;border:1px solid var(--gold);border-radius:18px;padding:18px 22px}
+.sum .tot{font:800 34px/1 "Big Shoulders Display",sans-serif;color:#f4efe4;white-space:nowrap}
+.sum .lines{color:#e7dcc4;font-size:15px}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:#e7dcc4;min-height:44px}
+.chk input{min-height:0;width:20px;height:20px;accent-color:#d4a640}
+.ok{grid-column:1/-1;display:none;border-radius:12px;padding:16px;background:#14301c;border:1px solid #3e8e57;color:#e3f5e8}
+.ok.show{display:block}
+fieldset{grid-column:1/-1;border:1px solid #3a3326;border-radius:12px;padding:8px 14px;margin:0}
+legend{font-size:14px;color:#e7dcc4;padding:0 6px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#16130d;font:800 20px "Big Shoulders Display",sans-serif;margin-bottom:12px}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+/* faq */
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:600;font-size:18px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;color:var(--goldink)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mut);max-width:65ch}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#16140f;border:1px solid #2c271d;border-radius:20px;padding:24px}
+label{display:grid;gap:6px;font-size:14px;color:#e7dcc4}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Outfit,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid #3a3326;background:#0b0a08;color:#f4efe4}
+textarea{min-height:96px;resize:vertical}
+#out{grid-column:1/-1;display:none;background:#0b0a08;border:1px dashed var(--gold);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:15px}
+#out.show{display:block}
+.contact{font-size:18px;line-height:1.9}
+.contact b{color:var(--gold)}
+footer{background:#050504;color:#b9ae98;padding:32px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:center}
+footer a{color:#f4efe4}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero,.about,.book{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:520px){.props{grid-template-columns:minmax(0,1fr)}.gal{grid-auto-rows:170px}form{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">SMILE <b>FOR</b> ME</a>
+  <div class="links"><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#packages">Shop</a><a href="#faqs">FAQs</a><a href="#book">Contact</a></div>
+  <a class="btn" href="#book">Book online <span id="navcount"></span></a>
+</div></nav>
+
+<header id="top" class="band dark"><div class="wrap hero">
+  <div>
+    <h1>Smile <span>for</span> me</h1>
+    <p class="lead">A 360 drone photo booth that we bring to your event. Our drone circles your guests and captures every angle, so your party, corporate event or wedding gets fun, lasting memories.</p>
+    <ul class="pills"><li>Indoor events only</li><li>Long Beach &amp; we travel</li><li>Digital delivery</li></ul>
+    <div class="ctas"><a class="btn" href="#book">Check your date</a><a class="btn ghost" href="#packages">See packages</a></div>
+  </div>
+  <div class="stage">
+    <video id="vid" src="wedding.mp4" poster="wedding-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Bride and groom celebrating in the Smile For Me 360 drone booth at their wedding reception"></video>
+    <button class="snd" id="snd" type="button" aria-pressed="false">Sound on</button>
+  </div>
+</div></header>
+
+<section id="about" class="band"><div class="wrap about">
+  <div>
+    <h2>About Smile For Me</h2>
+    <p>Smile For Me is a 360 drone photo booth that we bring to your event, for parties, corporate events and weddings. We offer customizable packages and a wide selection of props to make your celebration one to remember.</p>
+    <p>We started with a camera, a few props and a lot of enthusiasm, and we've grown into a professional service. Our cat mascot, Cali, still tests every new prop.</p>
+    <div class="chips"><span>Corporate</span><span>Birthdays</span><span>Holidays</span><span>Weddings</span><span>Baby showers</span><span>Graduations</span></div>
+  </div>
+  <div class="team">
+    <div class="person"><div class="av"><img src="img/nate.jpg" alt="Nate Parsons"></div><div><b>Nate Parsons</b><span>Founder / CEO</span></div></div>
+    <div class="person"><div class="av"><img src="img/naomi.jpg" alt="Naomi Farley"></div><div><b>Naomi Farley</b><span>Founder / CEO</span></div></div>
+    <div class="person"><div class="av"><img src="img/cali.jpg" alt="Cali the cat"></div><div><b>Cali</b><span>Mascot and chief prop tester</span></div></div>
+  </div>
+</div></section>
+
+<section id="gallery" class="band" style="padding-top:0"><div class="wrap">
+  <h2>From our events</h2>
+  <p class="mut">Weddings, galas and house parties, captured from every angle.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="packages" class="band dark"><div class="wrap">
+  <h2>Shop packages</h2>
+  <p class="mut">Pick your package and any add-ons, then send your booking request. Every package includes setup and teardown by our team, plus digital delivery of your videos by text, email or social media.</p>
+  <div class="pk" id="pk"></div>
+  <h3 style="margin-top:44px">Add-ons</h3>
+  <p class="mut">Prop packs are an extra fee plus tax; we'll quote yours when we confirm. Travel fees may apply outside Long Beach.</p>
+  <div class="props" id="adds"></div>
+  <div class="sum" aria-live="polite">
+    <div><div class="lines" id="sumlines">No package selected yet</div><div class="tot" id="sumtot">$0</div></div>
+    <a class="btn" href="#book" id="sumgo">Continue to booking</a>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Check your date</b><span class="mut">Contact us or use the booking form to check availability.</span></li>
+    <li><b>Pick a package</b><span class="mut">We'll help you choose the package that fits your event.</span></li>
+    <li><b>Get confirmed</b><span class="mut">You'll get a confirmation once your date is set.</span></li>
+    <li><b>Smile!</b><span class="mut">We arrive at least an hour early to set up, then the drone takes over.</span></li>
+  </ol>
+</div></section>
+
+<section id="faqs" class="band" style="padding-top:0"><div class="wrap faq">
+  <h2>FAQs</h2>
+  <div id="faq"></div>
+</div></section>
+
+<section id="book" class="band dark"><div class="wrap book">
+  <div>
+    <h2>Book your date</h2>
+    <p class="mut">Tell us about your event and we'll get back to you with availability. Or reach us directly:</p>
+    <p class="contact"><b>Phone</b> <a href="tel:+17045753814">704-575-3814</a><br><b>Email</b> <a href="mailto:360smileforme@gmail.com">360smileforme@gmail.com</a><br><b>Based in</b> Long Beach, California</p>
+    <p class="mut">Indoor events only (FAA regulations). Space needed: at least 10' × 10' with an 8.5' ceiling.</p>
+  </div>
+  <form id="f" novalidate>
+    <label>Your name<input id="n" required autocomplete="name"></label>
+    <label>Email<input id="em" type="email" required autocomplete="email"></label>
+    <label>Phone<input id="ph" type="tel" autocomplete="tel"></label>
+    <label>Event date<input id="d" type="date" required></label>
+    <label>Start time<input id="tm" type="time"></label>
+    <label>Event type<select id="et"><option>Wedding</option><option>Birthday</option><option>Corporate</option><option>Holiday party</option><option>Baby shower</option><option>Graduation</option><option>Other</option></select></label>
+    <label>Package<select id="pkg"><option value="">Not sure yet</option><option value="Bronze">Bronze – 2 hours – $800</option><option value="Silver">Silver – 4 hours – $1,300</option><option value="Gold">Gold – 6 hours – $1,500</option></select></label>
+    <label>Guest count<input id="gc" type="number" min="1" inputmode="numeric"></label>
+    <fieldset><legend>Add-ons</legend><div id="addchk"></div></fieldset>
+    <label class="full">Venue name and city<input id="v" placeholder="e.g. The Ebell, Long Beach"></label>
+    <label class="full">Anything else?<textarea id="m" placeholder="Ceiling height, timing, special requests…"></textarea></label>
+    <button class="btn" type="submit" id="sendbtn" style="grid-column:1/-1">Send booking request</button>
+    <div class="ok" id="ok" role="status"></div>
+    <div id="out" role="status"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b style="color:#f4efe4">Smile For Me</b> · 360 drone photo booth · Long Beach, CA</div>
+  <div>704-575-3814 · 360smileforme@gmail.com</div>
+  <div><a href="https://www.instagram.com/360smileforme/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61581550010587">Facebook</a></div>
+</div></footer>
+
+<script>
+{
+/* SETUP: paste your free Formspree endpoint here (formspree.io → New form) to get an email every time someone books.
+   Optional: paste Stripe or Square payment links to let customers pay online after they book. */
+const CFG={formEndpoint:"https://formspree.io/f/xppdnybj",payLinks:{Bronze:"",Silver:"",Gold:""}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[
+ {t:"Bronze",c:"bronze",h:"2 hours",n:800,f:["360 drone photo booth","Setup and teardown","Digital delivery"]},
+ {t:"Silver",c:"silver",h:"4 hours",n:1300,f:["360 drone photo booth","Setup and teardown","Digital delivery"],feat:1},
+ {t:"Gold",c:"gold",h:"6 hours",n:1500,f:["360 drone photo booth","Setup and teardown","Digital delivery"]}];
+const A=[
+ {id:"halloween",t:"Halloween prop pack",img:"props-halloween.jpg",alt:"Guest holding a Boo prop with cat ears",d:"Boo signs, cat ears and spooky-season props."},
+ {id:"christmas",t:"Christmas prop pack",img:"props-christmas.jpg",alt:"Guest in Christmas tree glasses holding a Ho Ho Ho sign",d:"Tree glasses, Ho Ho Ho signs and holiday props."}];
+const money=n=>'$'+n.toLocaleString('en-US');
+const st={pkg:'',adds:new Set()};
+const pk=document.getElementById('pk'),adds=document.getElementById('adds'),addchk=document.getElementById('addchk'),sel=document.getElementById('pkg');
+pk.innerHTML=P.map(p=>`<div class="p${p.feat?' feat':''}" data-card="${p.t}"><div class="tier ${p.c}">${p.t}</div><div class="price">${money(p.n)}</div><div class="hrs">${p.h}</div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="btn ghost" data-pick="${p.t}">Select ${p.t}</button></div>`).join('');
+adds.innerHTML=A.map(a=>`<div class="prop" data-acard="${a.id}"><img src="img/${a.img}" alt="${a.alt}" loading="lazy"><div><b>${a.t}</b><br><span class="mut">${a.d} Quoted when we confirm.</span></div><button type="button" class="btn ghost add" data-add="${a.id}">Add</button></div>`).join('');
+addchk.innerHTML=A.map(a=>`<label class="chk"><input type="checkbox" value="${a.id}">${a.t}</label>`).join('');
+function render(){
+  document.querySelectorAll('[data-card]').forEach(c=>{const on=c.dataset.card===st.pkg;c.classList.toggle('sel',on);const b=c.querySelector('button');b.classList.toggle('on',on);b.textContent=on?'Selected ✓':'Select '+c.dataset.card});
+  document.querySelectorAll('[data-acard]').forEach(c=>{const on=st.adds.has(c.dataset.acard);c.classList.toggle('on',on);const b=c.querySelector('button');b.classList.toggle('on',on);b.textContent=on?'Added ✓':'Add'});
+  addchk.querySelectorAll('input').forEach(i=>i.checked=st.adds.has(i.value));
+  sel.value=st.pkg;
+  const p=P.find(x=>x.t===st.pkg),an=A.filter(a=>st.adds.has(a.id)).map(a=>a.t);
+  document.getElementById('sumlines').textContent=p?`${p.t} package · ${p.h}`+(an.length?` + ${an.join(', ')} (quoted)`:''):(an.length?an.join(', ')+' (quoted) · choose a package':'No package selected yet');
+  document.getElementById('sumtot').textContent=p?money(p.n)+(an.length?' + add-ons':''):'$0';
+  const n=(p?1:0)+an.length;document.getElementById('navcount').textContent=n?`(${n})`:'';
+}
+pk.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;st.pkg=st.pkg===b.dataset.pick?'':b.dataset.pick;render()});
+adds.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;st.adds.has(id)?st.adds.delete(id):st.adds.add(id);render()});
+addchk.addEventListener('change',e=>{const i=e.target;i.checked?st.adds.add(i.value):st.adds.delete(i.value);render()});
+sel.addEventListener('change',()=>{st.pkg=sel.value;render()});
+render();
+const Q=[
+ ["How do I book?","Pick a package in our shop, then send a booking request with your date. We'll check availability and email you a confirmation once your date is set."],
+ ["What events do you host?","Birthdays, weddings, baby showers, graduations, corporate events and more. If you're celebrating, we'll be there!"],
+ ["Do you travel?","Yes. We're based in Long Beach, California, and we'll come to you. Travel fees may apply."],
+ ["Is setup and teardown included?","Yes. We arrive at least one hour early to set up and handle teardown right after your event. Extended setup may carry a small fee."],
+ ["Are props included?","Props are available for an extra fee plus tax. Just request them when you book."],
+ ["Are prints included?","We deliver your photos and videos digitally, by text, email or social media."],
+ ["Do you bring a backdrop?","Your venue is the backdrop. The 360 drone captures the whole room around you."],
+ ["Can you set up outside?","No. Because of FAA regulations, we set up indoors only."],
+ ["How much space do you need?","At least a 10' × 10' area with an 8.5' ceiling."]];
+document.getElementById('faq').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+const G=[
+ ["wedding-toast.jpg","Bride and groom toasting in the 360 booth","Wedding reception",1],
+ ["lightsabers.jpg","Guests posing with light-up props at a formal event","Black-tie event"],
+ ["cowboy-batman.jpg","Couple in a cowboy hat and Batman mask","Costume party"],
+ ["masks.jpg","Couple in masquerade mask and googly-eye glasses","Masquerade night",1],
+ ["family-props.jpg","Family posing with hats and sign props","Family celebration",1],
+ ["pink-bowtie.jpg","Two friends in sunglasses posing back to back","House party"],
+ ["trex.jpg","Guest in an inflatable T-rex costume in the booth","Anything goes"],
+ ["blue-hat.jpg","Guest in a blue fedora dancing with maracas","Dance-off",1]];
+document.getElementById('gal').innerHTML=G.map(g=>`<figure${g[3]?' class="w"':''}><img src="img/${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[2]}</figcaption></figure>`).join('');
+const v=document.getElementById('vid'),sb=document.getElementById('snd');
+sb.addEventListener('click',()=>{v.muted=!v.muted;sb.textContent=v.muted?'Sound on':'Sound off';sb.setAttribute('aria-pressed',String(!v.muted));v.play().catch(()=>{})});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
+const f=document.getElementById('f'),out=document.getElementById('out'),ok=document.getElementById('ok'),sendbtn=document.getElementById('sendbtn');
+const today=new Date();document.getElementById('d').min=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const g=id=>document.getElementById(id).value.trim();
+  ok.classList.remove('show');out.classList.remove('show');
+  if(!g('n')||!g('em')||!g('d')){out.textContent='Please add your name, email and event date.';out.classList.add('show');return}
+  const p=P.find(x=>x.t===st.pkg),an=A.filter(a=>st.adds.has(a.id)).map(a=>a.t);
+  const data={name:g('n'),email:g('em'),phone:g('ph')||'—',date:g('d'),start_time:g('tm')||'TBD',event_type:g('et'),guests:g('gc')||'—',package:p?`${p.t} (${p.h}, ${money(p.n)})`:'Not sure yet',add_ons:an.join(', ')||'None',venue:g('v')||'—',notes:g('m')||'—',_replyto:g('em'),_subject:`New booking request: ${g('et')} on ${g('d')}`};
+  const txt=Object.entries(data).filter(([k])=>k[0]!=='_').map(([k,v])=>`${k.replace('_',' ')}: ${v}`).join('\n');
+  if(CFG.formEndpoint){
+    sendbtn.disabled=true;sendbtn.textContent='Sending…';
+    try{
+      const r=await fetch(CFG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+      if(!r.ok){let m='';try{const j=await r.json();m=(j.errors||[]).map(x=>x.message).join(' ')}catch(_){}throw new Error(m)}
+      const pay=p&&CFG.payLinks[p.t];
+      ok.innerHTML=`<b>Request sent!</b> We'll check our calendar and email you to confirm your date.`+(pay?` <br><br><a class="btn" href="${esc(pay)}">Pay for ${esc(p.t)} now</a>`:'');
+      ok.classList.add('show');f.reset();st.pkg='';st.adds.clear();render();
+    }catch(err){out.textContent=(err&&err.message?err.message+'\n\n':'')+'We couldn\'t send that just now. Please email 360smileforme@gmail.com or text 704-575-3814 with these details:\n\n'+txt;out.classList.add('show')}
+    sendbtn.disabled=false;sendbtn.textContent='Send booking request';return;
+  }
+  out.textContent='Booking request – Smile For Me\n'+txt+'\n\nSend these details to 360smileforme@gmail.com or text 704-575-3814.';
+  out.classList.add('show');
+  try{navigator.clipboard.writeText(txt).then(()=>{out.textContent='Booking request – Smile For Me\n'+txt+'\n\nCopied! Paste it into an email to 360smileforme@gmail.com or a text to 704-575-3814.'},()=>{})}catch(_){}
+});
+}
+</script>
+</body>
+</html>
