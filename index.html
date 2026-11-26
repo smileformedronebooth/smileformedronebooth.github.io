@@ -76,11 +76,10 @@ nav .links a:hover,nav .links a:focus-visible{background:#1f1b13;outline:none}
 .p .btn{margin-top:auto}
 .note{margin-top:22px;font-size:15px}
 /* gallery */
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:12px;margin-top:24px}
-.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#000}
-.gal figure.w{grid-column:span 2}
-.gal img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .5s}
-.gal figure:hover img{transform:scale(1.04)}
+.gal{columns:3 260px;column-gap:12px;margin-top:24px}
+.gal figure{margin:0 0 12px;position:relative;border-radius:16px;overflow:hidden;background:#000;break-inside:avoid}
+.gal img{width:100%;height:auto;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.03)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:14px;color:#f4efe4;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 /* props */
 .props{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
@@ -130,9 +129,9 @@ textarea{min-height:96px;resize:vertical}
 footer{background:#050504;color:#b9ae98;padding:32px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:center}
 footer a{color:#f4efe4}
-@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.gal{columns:2 200px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pk{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hero,.about,.book{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
-@media(max-width:520px){.props{grid-template-columns:minmax(0,1fr)}.gal{grid-auto-rows:170px}form{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.props{grid-template-columns:minmax(0,1fr)}.gal{columns:1}form{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -280,15 +279,15 @@ const Q=[
  ["How much space do you need?","At least a 10' × 10' area with an 8.5' ceiling."]];
 document.getElementById('faq').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 const G=[
- ["wedding-toast.jpg","Bride and groom toasting in the 360 booth","Wedding reception",1],
- ["lightsabers.jpg","Guests posing with light-up props at a formal event","Black-tie event"],
+ ["wedding-toast.jpg","Bride and groom toasting in the 360 booth","Wedding reception"],
  ["cowboy-batman.jpg","Couple in a cowboy hat and Batman mask","Costume party"],
- ["masks.jpg","Couple in masquerade mask and googly-eye glasses","Masquerade night",1],
- ["family-props.jpg","Family posing with hats and sign props","Family celebration",1],
+ ["masks.jpg","Couple in masquerade mask and googly-eye glasses","Masquerade night"],
+ ["family-props.jpg","Family posing with hats and sign props","Family celebration"],
+ ["lightsabers.jpg","Guests posing with light-up props at a formal event","Black-tie event"],
  ["pink-bowtie.jpg","Two friends in sunglasses posing back to back","House party"],
  ["trex.jpg","Guest in an inflatable T-rex costume in the booth","Anything goes"],
- ["blue-hat.jpg","Guest in a blue fedora dancing with maracas","Dance-off",1]];
-document.getElementById('gal').innerHTML=G.map(g=>`<figure${g[3]?' class="w"':''}><img src="img/${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[2]}</figcaption></figure>`).join('');
+ ["blue-hat.jpg","Guest in a blue fedora dancing with maracas","Dance-off"]];
+document.getElementById('gal').innerHTML=G.map(g=>`<figure><img src="img/${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[2]}</figcaption></figure>`).join('');
 const v=document.getElementById('vid'),sb=document.getElementById('snd');
 sb.addEventListener('click',()=>{v.muted=!v.muted;sb.textContent=v.muted?'Sound on':'Sound off';sb.setAttribute('aria-pressed',String(!v.muted));v.play().catch(()=>{})});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
